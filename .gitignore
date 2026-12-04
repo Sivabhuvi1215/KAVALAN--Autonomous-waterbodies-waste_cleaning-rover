@@ -1,0 +1,91 @@
+# ==============================================================================
+# Hydro-Nav Tactical OS - High-Efficiency .gitignore
+# Directory-level rules (trailing slash) prevent Git from scanning large trees.
+# ==============================================================================
+
+# --- Secrets & Environment Configuration ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+firmware/**/secrets.h
+*.pem
+*.key
+*.crt
+credentials.json
+token.json
+
+# --- Python / Virtual Environments / Caches ---
+venv/
+.venv/
+env/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.dist/
+dist/
+build/
+
+# --- Node.js / pnpm / Next.js Dashboard ---
+**/node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/.vercel/
+dashboard/next-env.d.ts
+*.tsbuildinfo
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.v0-trash/
+.snowflake/
+
+# --- ESP32 / Arduino / PlatformIO ---
+.pio/
+firmware/**/build/
+*.elf
+*.bin
+*.map
+
+# --- ML Model Caches & Auto-Generated Optimized Exports ---
+# Keep custom trained weights (models/trained.pt); ignore stock/exported artifacts
+models/yolov*.pt
+models/yolo*.pt
+models/*.onnx
+models/*_openvino_model/
+models/*.engine
+models/*.tflite
+models/*.mlpackage/
+runs/
+datasets/
+
+# --- Runtime Mission Outputs & Logs ---
+mission_reports/
+mission_history.json
+logs/
+*.log
+
+# --- Local Backups & Archives ---
+unwanted/
+*.zip
+*.rar
+*.7z
+
+# --- OS & IDE Artifacts ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
